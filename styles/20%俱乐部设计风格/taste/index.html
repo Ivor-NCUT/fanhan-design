@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · 20%俱乐部设计风格</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700;900&family=Noto+Sans+SC:wght@400;700;900&family=Noto+Serif:wght@300;700&family=Noto+Serif+SC:wght@300;700&display=swap">
+<style>
+  /* The canvas around the pieces, never the pieces themselves. */
+  :root { --canvas: #e9e9ec; --canvas-ink: #6e6e73; }
+  /* The taste's values, named by role. Pieces use these, so they can be lifted in one go. */
+  :root {
+    --taste-ground: #f6f6f4;
+    --taste-dark: #0a0a0a;
+    --taste-ink: #0a0a0a;
+    --taste-ink-soft: #5c5c55;
+    --taste-ink-dark-soft: #b9b9b2;
+    --taste-line: rgba(10, 10, 10, 0.12);
+    --taste-accent: #1034fd;
+    --taste-lime: #defb03;
+    --taste-coral: #ff5a36;
+    --taste-sky: #5dc0fb;
+    --taste-green: #04b749;
+    --taste-sans: "Chivo", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --taste-serif: "Noto Serif", "Noto Serif SC", "Songti SC", serif;
+    --taste-radius: 28px;
+    --taste-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · 20%俱乐部设计风格
+Source:   Ivor-NCUT/20percent-club-poster (redesign main / feat/storyline-reorder) · captured 2026-12-22
+Feels:    playful Swiss-grid editorial; warm paper and pitch-black panels punched by cobalt, lime, coral and springy geometric toys
+Rules:    - Warm paper #f6f6f4 ground and #0a0a0a 36px-radius dark bands; muted ink #5c5c55 on light, #b9b9b2 on dark
+          - Chivo 900 + CJK sans for 1.0–1.4 display; Noto Serif SC 700 only for vertical slogans, 6px #defb03 quotes and 6% ghost type
+          - Five vivid accents (#1034fd, #defb03, #ff5a36, #5dc0fb, #04b749) strictly reserved for toys, highlights, dots and status tags
+          - 1px hairlines (#0a0a0a at 8–12%, #2a2a2a on dark) and 2px section rules; superellipse radii 12–36px, zero drop shadows
+          - Hero uses a 12×8 faint grid (7% ink) and bottom-bleed wordmark; section gaps run ~3× inner gaps via clamp(96px,12vw,176px)
+          - Hover lift and dot bounce spring at cubic-bezier(.34,1.56,.64,1) in 400–450ms; link underline 250ms, dark CTA tint 200ms
+Swaps:    PingFang SC / Songti SC → Noto Sans SC / Noto Serif + Noto Serif SC (open-licence cross-platform); Chivo 400/900 is OFL; blurred photos → CSS colour fields
+Avoid:    drop shadows, muddy mid-tone fills, thin hairline headings, sharp unrounded dark panels, dense walls without paper breathing room
+-->
+
+<!-- 1. Palette -->
+<template id="palette" data-name="Palette · warm paper, pitch black and 5 pop accents" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 13px/1.5 var(--taste-sans); }
+    .wrap { padding: 28px; }
+    .strip { display: flex; height: 112px; border-radius: 20px; overflow: hidden; border: 1px solid var(--taste-line); }
+    .keys { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px 14px; margin-top: 20px; }
+    .sw { display: block; width: 100%; height: 22px; border-radius: 8px; margin-bottom: 8px; border: 1px solid rgba(10, 10, 10, 0.12); }
+    .hex { font-weight: 900; font-size: 13px; letter-spacing: 0.01em; }
+    .role { color: var(--taste-ink-soft); font-size: 12px; margin-top: 2px; line-height: 1.45; }
+  </style>
+  <div class="wrap">
+    <div class="strip" role="img" aria-label="色面占比条：暖白纸底、纯黑面板、纯白卡片与五枚高饱和点缀色">
+      <div style="flex:44;background:#f6f6f4"></div>
+      <div style="flex:24;background:#0a0a0a"></div>
+      <div style="flex:10;background:#ffffff"></div>
+      <div style="flex:6;background:#e7e7e2"></div>
+      <div style="flex:5;background:#5c5c55"></div>
+      <div style="flex:3.2;background:#defb03"></div>
+      <div style="flex:2.6;background:#1034fd"></div>
+      <div style="flex:2.2;background:#ff5a36"></div>
+      <div style="flex:1.8;background:#5dc0fb"></div>
+      <div style="flex:1.2;background:#04b749"></div>
+    </div>
+    <div class="keys">
+      <div><i class="sw" style="background:#f6f6f4"></i><div class="hex">#f6f6f4</div><div class="role">paper · 主阅读底 44%</div></div>
+      <div><i class="sw" style="background:#0a0a0a"></i><div class="hex">#0a0a0a</div><div class="role">ink · 暗面与主字 24%</div></div>
+      <div><i class="sw" style="background:#ffffff"></i><div class="hex">#ffffff</div><div class="role">surface · 卡片底 10%</div></div>
+      <div><i class="sw" style="background:#e7e7e2"></i><div class="hex">#e7e7e2</div><div class="role">stone · 节奏块底 6%</div></div>
+      <div><i class="sw" style="background:#5c5c55"></i><div class="hex">#5c5c55</div><div class="role">muted · 浅底次级字</div></div>
+      <div><i class="sw" style="background:#defb03"></i><div class="hex">#defb03</div><div class="role">lime · 暗底高亮与竖条</div></div>
+      <div><i class="sw" style="background:#1034fd"></i><div class="hex">#1034fd</div><div class="role">cobalt · 重点词与焦点</div></div>
+      <div><i class="sw" style="background:#ff5a36"></i><div class="hex">#ff5a36</div><div class="role">coral · 警示标与圆点</div></div>
+      <div><i class="sw" style="background:#5dc0fb"></i><div class="hex">#5dc0fb</div><div class="role">sky · 几何玩具点缀</div></div>
+      <div><i class="sw" style="background:#04b749"></i><div class="hex">#04b749</div><div class="role">green · 几何块与头像色</div></div>
+    </div>
+  </div>
+</template>
+
+<!-- 2. Fonts -->
+<template id="fonts" data-name="Fonts · Chivo + Noto Sans SC and Noto Serif SC" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .wrap { padding: 28px; display: grid; gap: 28px; }
+    .spec { display: grid; grid-template-columns: auto 1fr; gap: 6px 24px; align-items: end; }
+    .spec + .spec { padding-top: 24px; border-top: 2px solid var(--taste-ink); }
+    .aa { font-size: 96px; line-height: 0.85; letter-spacing: -0.04em; font-weight: 900; }
+    .aa.serif { font-family: var(--taste-serif); font-weight: 700; font-size: 86px; }
+    .set { font-size: 14px; line-height: 1.65; color: var(--taste-ink-soft); word-break: break-all; }
+    .set.serif { font-family: var(--taste-serif); }
+    .weights { grid-column: 1 / -1; margin-top: 14px; border-top: 1px solid var(--taste-line); }
+    .weights div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--taste-line); font-size: 19px; }
+    .weights span { font-size: 12px; font-weight: 400; color: var(--taste-ink-soft); white-space: nowrap; }
+    .note { grid-column: 1 / -1; margin-top: 8px; font-size: 12px; color: var(--taste-ink-soft); }
+  </style>
+  <div class="wrap">
+    <div class="spec">
+      <div class="aa">Aa</div>
+      <div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 20% 01–06</div>
+      <div class="weights">
+        <div style="font-weight:900">15% 自由创造节奏 <span>900 · 主标题、巨型数字、编号圆章</span></div>
+        <div style="font-weight:700">保持每周固定推进节拍 <span>700 · 观点句、按钮、列表主行</span></div>
+        <div style="font-weight:400">留白与网格让阅读自然停顿 <span>400 · 正文说明、图注与辅助文案</span></div>
+      </div>
+      <div class="note">Chivo (OFL) + Noto Sans SC（替代 macOS PingFang SC）</div>
+    </div>
+    <div class="spec">
+      <div class="aa serif">宋</div>
+      <div class="set serif">这是留给思想与停顿的衬线声音 · 0123456789</div>
+      <div class="weights" style="font-family:var(--taste-serif)">
+        <div style="font-weight:700">“把自由时间留给真正热爱的事。” <span>700 · 引文、首屏竖排题词</span></div>
+        <div style="font-weight:300;color:var(--taste-ink-soft)">变化与常态（暗底 6% 水印） <span>300 · 暗面巨字背景水印</span></div>
+      </div>
+      <div class="note">Noto Serif + Noto Serif SC（跨平台替代 Songti SC）</div>
+    </div>
+  </div>
+</template>
+
+<!-- 3. Type scale -->
+<template id="type-scale" data-name="Type scale · display, statement, quote to caption" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .row { display: grid; grid-template-columns: 1fr 208px; align-items: baseline; gap: 20px; padding: 16px 28px; border-top: 1px solid var(--taste-line); }
+    .row:first-child { border-top: 0; padding-top: 28px; }
+    .row:last-child { padding-bottom: 28px; }
+    .meta { font-size: 12px; line-height: 1.5; color: var(--taste-ink-soft); font-variant-numeric: tabular-nums; text-align: right; }
+  </style>
+  <div class="row">
+    <span style="font: 900 68px/1.05 var(--taste-sans); letter-spacing: 0.02em">周六工坊 01</span>
+    <span class="meta">display · 900 · 68/71 · 0.02em</span>
+  </div>
+  <div class="row">
+    <span style="font: 700 30px/1.55 var(--taste-sans); letter-spacing: 0.03em">用周末六小时把想法做成实物</span>
+    <span class="meta">statement · 700 · 30/47 · 0.03em</span>
+  </div>
+  <div class="row">
+    <span style="font: 700 28px/1.55 var(--taste-serif); letter-spacing: 0.01em">“把时间留给真正兴奋的实验。”</span>
+    <span class="meta">quote · 700 · 28/43 · 0.01em</span>
+  </div>
+  <div class="row">
+    <span style="font: 400 22px/1.75 var(--taste-sans); letter-spacing: 0.03em">在安静的纸面网格上，让作品自己说话。</span>
+    <span class="meta">body-m · 400 · 22/39 · 0.03em</span>
+  </div>
+  <div class="row">
+    <span style="font: 400 16px/1.9 var(--taste-sans); letter-spacing: 0.02em; color: var(--taste-ink-soft)">卡片之间留出足够呼吸感，让每个模块都有清晰停顿。</span>
+    <span class="meta">body-s · 400 · 16/30 · 0.02em</span>
+  </div>
+  <div class="row">
+    <span style="font: 400 14px/1.7 var(--taste-sans); letter-spacing: 0.02em; color: var(--taste-ink-soft)">2026 秋季开放实验 · 每周固定六小时</span>
+    <span class="meta">caption · 400 · 14/24 · 0.02em</span>
+  </div>
+</template>
+
+<!-- 4. Signature -->
+<template id="signature" data-name="Signature · Swiss grid hero with geometric toys and bleed wordmark" data-w="960">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .hero-stage {
+      height: 560px; overflow: hidden; position: relative;
+      background-color: var(--taste-ground);
+      background-image:
+        linear-gradient(rgba(10, 10, 10, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(10, 10, 10, 0.07) 1px, transparent 1px);
+      background-position: -1px -1px;
+      background-size: 8.33333% 12.5%;
+    }
+    .nav {
+      position: relative; z-index: 30; display: flex; align-items: center; gap: 28px;
+      padding: 18px 28px; font-size: 14px; font-weight: 700;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 900; font-size: 15px; letter-spacing: 0.05em; }
+    .mark { display: inline-flex; gap: 3px; }
+    .mark i { width: 13px; height: 13px; background: var(--taste-ink); display: block; }
+    .mark b { width: 13px; height: 13px; background: var(--taste-coral); border-radius: 50%; display: block; }
+    .links { display: flex; gap: 22px; }
+    .links span { padding: 2px 0; }
+    .pill {
+      margin-left: auto; display: inline-flex; align-items: center; gap: 8px;
+      border: 2px solid var(--taste-ink); border-radius: 12px; padding: 7px 14px 7px 11px;
+      background: rgba(246, 246, 244, 0.72); font-size: 13px; font-weight: 700;
+    }
+    .pill i { width: 13px; height: 13px; border-radius: 50%; background: var(--taste-lime); box-shadow: inset 0 0 0 2px var(--taste-ink); }
+    .cta { background: var(--taste-ink); color: var(--taste-ground); border-radius: 12px; padding: 9px 18px; font-size: 13px; font-weight: 700; }
+    .center {
+      position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 16px; padding: 0 40px 64px; text-align: center;
+    }
+    .title { margin: 0; font-size: 88px; line-height: 1.02; font-weight: 900; letter-spacing: 0.02em; }
+    .title .num { letter-spacing: -0.03em; }
+    .sub { margin: 0; font-size: 18px; line-height: 1.7; color: #3a3a36; letter-spacing: 0.04em; }
+    .vert {
+      position: absolute; right: 28px; top: 50%; transform: translateY(-54%); z-index: 20;
+      writing-mode: vertical-rl; white-space: nowrap; font-family: var(--taste-serif); font-weight: 700;
+      font-size: 16px; letter-spacing: 0.28em; color: var(--taste-ink);
+    }
+    .wm {
+      position: absolute; left: 24px; right: 24px; bottom: -22px; z-index: 1;
+      text-align: center; font-size: 156px; font-weight: 900; line-height: 0.78;
+      letter-spacing: -0.05em; user-select: none; color: var(--taste-ink);
+    }
+    .toys { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
+    .toy { position: absolute; }
+    .t-cobalt { left: 6%; top: 19%; width: 118px; height: 118px; border-radius: 50%; background: var(--taste-accent); }
+    .t-badge {
+      left: 30%; top: 13%; width: 52px; height: 52px; border-radius: 50%;
+      background: var(--taste-ink); color: var(--taste-ground);
+      display: grid; place-items: center; font-weight: 900; font-size: 18px;
+    }
+    .t-lime { left: 77%; top: 15%; width: 98px; height: 98px; border-radius: 18%; background: var(--taste-lime); transform: rotate(12deg); }
+    .t-dial { left: 85%; top: 45%; width: 68px; height: 68px; transform: rotate(-30deg); }
+    .t-quarter { left: 3%; top: 55%; width: 104px; height: 104px; border-radius: 100% 0 0; background: var(--taste-coral); }
+    .t-sky1 { left: 24%; top: 69%; width: 62px; height: 62px; border-radius: 50%; background: var(--taste-sky); }
+    .t-green { left: 44%; top: 75%; width: 66px; height: 66px; border-radius: 18%; background: var(--taste-green); transform: rotate(-8deg); }
+    .t-coral2 { left: 64%; top: 71%; width: 72px; height: 72px; border-radius: 50%; background: var(--taste-coral); }
+    .t-half { left: 80%; top: 80%; width: 96px; height: 48px; border-radius: 999px 999px 0 0; background: var(--taste-sky); }
+    .t-c2 { left: 12%; top: 79%; width: 46px; height: 46px; border-radius: 18%; background: var(--taste-accent); transform: rotate(22deg); }
+  </style>
+  <div class="hero-stage">
+  <nav class="nav" aria-label="示意导航">
+    <span class="brand"><span class="mark" aria-hidden="true"><i></i><b></b></span>15% 工坊</span>
+    <div class="links"><span>提供</span><span>发起人</span><span>背景</span><span>缘起</span></div>
+    <span class="pill"><i></i>重新摆放</span>
+    <span class="cta">报名加入</span>
+  </nav>
+  <div class="center">
+    <h1 class="title"><span class="num">15%</span> 工坊</h1>
+    <p class="sub">留出每周自由时间，打磨令你兴奋的独立作品<br>与同频创造者一起探索下一站</p>
+  </div>
+  <div class="vert" aria-hidden="true">慢下来打磨作品　留出探索时间</div>
+  <div class="wm" aria-hidden="true">15% LAB</div>
+  <div class="toys" aria-hidden="true">
+    <div class="toy t-cobalt"></div>
+    <div class="toy t-badge">15</div>
+    <div class="toy t-lime"></div>
+    <svg class="toy t-dial" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="50" fill="#0a0a0a"/>
+      <rect x="47" y="8" width="6" height="18" rx="3" fill="#f6f6f4"/>
+      <rect x="47" y="74" width="6" height="14" rx="3" fill="#f6f6f4" opacity="0.5"/>
+    </svg>
+    <div class="toy t-quarter"></div>
+    <div class="toy t-sky1"></div>
+    <div class="toy t-green"></div>
+    <div class="toy t-coral2"></div>
+    <div class="toy t-half"></div>
+    <div class="toy t-c2"></div>
+  </div>
+  </div>
+</template>
+
+<!-- 5. Controls -->
+<template id="controls" data-name="Controls · nav link, spring reset pill and dark CTA" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .grid { display: grid; grid-template-columns: 74px repeat(4, auto); justify-content: start; gap: 18px 20px; padding: 28px; align-items: center; }
+    .lbl { font-size: 12px; color: var(--taste-ink-soft); }
+    .btn-dark {
+      font: 700 15px/1 var(--taste-sans); background: var(--taste-ink); color: var(--taste-ground);
+      border: 0; border-radius: 12px; padding: 13px 22px; cursor: pointer; white-space: nowrap;
+      transition: background 200ms ease, transform 180ms var(--taste-ease);
+    }
+    .btn-dark:hover, .btn-dark.is-hover { background: var(--taste-accent); }
+    .btn-dark:active, .btn-dark.is-press { transform: scale(0.97); }
+    .reset {
+      font: 700 15px/1 var(--taste-sans); color: var(--taste-ink); border: 2px solid var(--taste-ink);
+      background: rgba(246, 246, 244, 0.7); border-radius: 12px; padding: 10px 18px 10px 13px;
+      display: inline-flex; align-items: center; gap: 9px; cursor: pointer; white-space: nowrap;
+    }
+    .dot {
+      width: 15px; height: 15px; border-radius: 50%; background: var(--taste-lime);
+      box-shadow: inset 0 0 0 2px var(--taste-ink); transition: transform 400ms var(--taste-ease);
+    }
+    .reset:hover .dot, .reset.is-hover .dot { transform: translateY(-4px) scale(1.15); }
+    .reset:active, .reset.is-press { transform: scale(0.97); }
+    .nav-a {
+      font: 700 15px/1.4 var(--taste-sans); color: var(--taste-ink); text-decoration: none;
+      padding: 4px 0; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+      transition: background-size 250ms ease; display: inline-block;
+    }
+    .nav-a:hover, .nav-a.is-hover { background-size: 100% 2px; }
+    .nav-a:active, .nav-a.is-press { color: var(--taste-accent); background-size: 100% 2px; }
+    button:focus-visible, a:focus-visible, .is-focus { outline: 3px solid var(--taste-accent); outline-offset: 4px; border-radius: 8px; }
+    @media (prefers-reduced-motion: reduce) { .btn-dark, .dot, .nav-a { transition: none; } }
+  </style>
+  <div class="grid">
+    <span class="lbl"></span><span class="lbl">rest</span><span class="lbl">hover</span><span class="lbl">press</span><span class="lbl">focus</span>
+    <span class="lbl">主按钮</span>
+    <button class="btn-dark" type="button">立即报名</button>
+    <button class="btn-dark is-hover" type="button">立即报名</button>
+    <button class="btn-dark is-press" type="button">立即报名</button>
+    <button class="btn-dark is-focus" type="button">立即报名</button>
+    <span class="lbl">描边钮</span>
+    <button class="reset" type="button"><span class="dot"></span>重置</button>
+    <button class="reset is-hover" type="button"><span class="dot"></span>重置</button>
+    <button class="reset is-press" type="button"><span class="dot"></span>重置</button>
+    <button class="reset is-focus" type="button"><span class="dot"></span>重置</button>
+    <span class="lbl">导航链</span>
+    <a class="nav-a" href="#rest">开放机制</a>
+    <a class="nav-a is-hover" href="#hover">开放机制</a>
+    <a class="nav-a is-press" href="#press">开放机制</a>
+    <a class="nav-a is-focus" href="#focus">开放机制</a>
+  </div>
+</template>
+
+<!-- 6. Frosted Glass Service Tile -->
+<template id="glass-tile" data-name="Card · blurred colour-field tile with frosted glass bar" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .wrap { padding: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .card { display: flex; flex-direction: column; gap: 16px; }
+    .tile { aspect-ratio: 4 / 3; border-radius: 28px; position: relative; overflow: hidden; }
+    .tex { position: absolute; inset: -14%; filter: blur(12px) saturate(1.15); }
+    .tex-a {
+      background:
+        radial-gradient(60% 55% at 24% 28%, #9ae6ff 0%, transparent 65%),
+        radial-gradient(55% 60% at 78% 72%, #0e70d6 0%, transparent 68%),
+        radial-gradient(50% 50% at 55% 40%, #37baf8 0%, #1b94e6 100%);
+    }
+    .tex-b {
+      background:
+        radial-gradient(55% 50% at 30% 25%, #ffd2dc 0%, transparent 65%),
+        radial-gradient(60% 60% at 74% 68%, #d64560 0%, transparent 70%),
+        radial-gradient(55% 55% at 50% 50%, #ff7b72 0%, #f49eb0 100%);
+    }
+    .glass {
+      position: absolute; left: 14px; right: 14px; bottom: 14px;
+      display: flex; align-items: center; gap: 12px; padding: 14px;
+      border-radius: 18px; background: rgba(255, 255, 255, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      -webkit-backdrop-filter: blur(14px) saturate(1.4);
+      backdrop-filter: blur(14px) saturate(1.4);
+    }
+    .badge {
+      width: 36px; height: 36px; border-radius: 50%; flex: none;
+      background: var(--taste-ink); color: var(--taste-ground);
+      display: grid; place-items: center; font-size: 13px; font-weight: 900;
+    }
+    h3 { margin: 0; font-size: 17px; font-weight: 900; letter-spacing: 0.05em; line-height: 1.35; }
+    p { margin: 0; padding: 0 6px; font-size: 15px; line-height: 1.85; color: var(--taste-ink-soft); }
+  </style>
+  <div class="wrap">
+    <div class="card">
+      <div class="tile" role="img" aria-label="浅蓝柔焦纹理底配磨砂玻璃编号栏">
+        <div class="tex tex-a"></div>
+        <div class="glass"><span class="badge">01</span><h3>开放实验花名册</h3></div>
+      </div>
+      <p>快速结识同样热爱动手与独立表达的长期搭档。</p>
+    </div>
+    <div class="card">
+      <div class="tile" role="img" aria-label="珊瑚粉柔焦纹理底配磨砂玻璃编号栏">
+        <div class="tex tex-b"></div>
+        <div class="glass"><span class="badge">02</span><h3>定向协作撮合</h3></div>
+      </div>
+      <p>按作品方向与互补技能牵线，减少冷启动成本。</p>
+    </div>
+  </div>
+</template>
+
+<!-- 7. Dark Stat Panel & 100-dot Matrix -->
+<template id="dark-stat" data-name="Data · pitch-black stat panel, 100-dot matrix and ledger" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-ground); padding: 20px; font-family: var(--taste-sans); }
+    .panel {
+      background: var(--taste-dark); color: var(--taste-ground); border-radius: 36px;
+      padding: 36px 32px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 32px; align-items: start;
+    }
+    .kicker { margin: 0; font-size: 18px; font-weight: 700; color: #e6e6e0; }
+    .num { margin: 10px 0 12px; font-size: 64px; font-weight: 900; line-height: 1; letter-spacing: -0.03em; }
+    .tag { display: inline-block; background: var(--taste-coral); color: var(--taste-ink); border-radius: 10px; padding: 5px 12px; font-size: 13px; font-weight: 700; }
+    .desc { margin: 14px 0 0; font-size: 14px; line-height: 1.8; color: var(--taste-ink-dark-soft); }
+    .ledger { list-style: none; padding: 0; margin: 18px 0 0; }
+    .ledger li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid #2a2a2a; }
+    .ledger b { font-size: 15px; display: block; }
+    .ledger span { font-size: 12px; color: #a3a39c; }
+    .ledger strong { color: var(--taste-lime); font-size: 16px; font-weight: 900; white-space: nowrap; }
+    .dots { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; max-width: 220px; }
+    .dots i { display: block; aspect-ratio: 1; border-radius: 50%; background: #2d2d31; }
+    .dots i.on { background: var(--taste-coral); }
+    .cap { margin: 14px 0 0; font-size: 13px; line-height: 1.7; color: var(--taste-ink-dark-soft); }
+  </style>
+  <section class="panel">
+    <div>
+      <p class="kicker">独立硬件与软件原型增长</p>
+      <p class="num">84,200+</p>
+      <span class="tag">年度增幅 +140%</span>
+      <p class="desc">小团队借助新型工具在周末完成首版验证的比例持续抬升。</p>
+      <ul class="ledger">
+        <li><div><b>原型发布周期</b><span>从想法到首个可点击版本</span></div><strong>14 天 ↘ 2 天</strong></li>
+        <li><div><b>跨城协作占比</b><span>远程固定节拍同步</span></div><strong>+38%</strong></li>
+      </ul>
+    </div>
+    <div>
+      <div class="dots" role="img" aria-label="100 个圆点中 21 个点亮为珊瑚橙"></div>
+      <p class="cap">每 100 个周末立项中，有 21 个在首月迎来真实付费用户。</p>
+    </div>
+  </section>
+</template>
+<script>
+  taste.setup('dark-stat', (root) => {
+    const box = root.querySelector('.dots');
+    box.innerHTML = '';
+    for (let i = 0; i < 100; i++) {
+      const dot = document.createElement('i');
+      if (i < 21) dot.className = 'on';
+      box.appendChild(dot);
+    }
+  });
+</script>
+
+<!-- 8. Echo-Stroke Dark Panel -->
+<template id="echo-panel" data-name="Typography · dark echo-stroke statement with ghost serif" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-ground); padding: 20px; font-family: var(--taste-sans); }
+    .panel {
+      background: var(--taste-dark); color: var(--taste-ground); border-radius: 36px;
+      padding: 64px 36px 52px; position: relative; overflow: hidden; text-align: center;
+      display: grid; gap: 32px; justify-items: center;
+    }
+    .ghost {
+      position: absolute; inset: 0; padding: 0 28px; display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--taste-serif); font-weight: 300; font-size: 132px; line-height: 1;
+      color: rgba(246, 246, 244, 0.06); pointer-events: none; user-select: none;
+    }
+    .line { position: relative; margin: 0; font-size: 58px; font-weight: 900; line-height: 1.1; letter-spacing: 0.02em; }
+    .echo, .echo-main { position: relative; display: inline-block; isolation: isolate; white-space: nowrap; }
+    .echo-main { color: var(--taste-ground); }
+    .echo::before, .echo::after, .echo-main::before, .echo-main::after {
+      content: attr(data-t); position: absolute; left: 0; top: 0; z-index: -1;
+      color: transparent; -webkit-text-stroke: 1px rgba(246, 246, 244, 0.6); pointer-events: none;
+    }
+    .echo-main::before { opacity: 0.85; transform: translate(-0.035em, 0.035em); }
+    .echo-main::after { opacity: 0.65; transform: translate(-0.07em, 0.07em); }
+    .echo::before { opacity: 0.45; transform: translate(-0.105em, 0.105em); }
+    .echo::after { opacity: 0.25; transform: translate(-0.14em, 0.14em); }
+    .pair {
+      position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+      width: 100%; max-width: 560px; text-align: left;
+    }
+    .pair p { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.65; letter-spacing: 0.03em; }
+    .hl { color: var(--taste-lime); }
+  </style>
+  <section class="panel">
+    <div class="ghost" aria-hidden="true"><span>实</span><span>验</span><span>常</span><span>态</span></div>
+    <p class="line"><span class="echo" data-t="「持续实验」，"><span class="echo-main" data-t="「持续实验」，">「持续实验」，</span></span></p>
+    <div class="pair">
+      <p>在日常重复消耗手感时，<br>留出一片<span class="hl">自由试错的桌面</span>；</p>
+      <p>在完成作品之后，<br>收获<span class="hl">看得见的下一步</span>。</p>
+    </div>
+  </section>
+</template>
+
+<!-- 9. Editorial Quote, Rhythm Shapes & Arrow List -->
+<template id="editorial-rhythm" data-name="Components · lime-bar quote, rhythm shapes and arrow list" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .wrap { padding: 28px; display: grid; gap: 36px; }
+    blockquote { margin: 0; padding-left: 22px; border-left: 6px solid var(--taste-lime); display: flex; flex-direction: column; gap: 10px; }
+    .q { margin: 0; font-family: var(--taste-serif); font-size: 24px; font-weight: 700; line-height: 1.6; }
+    cite { font-style: normal; font-size: 13px; color: var(--taste-ink-soft); letter-spacing: 0.04em; }
+    .week { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 16px; align-items: center; max-width: 480px; margin: 0 auto; width: 100%; }
+    .wk { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; padding: 12px; }
+    .sq { background: #e7e7e2; border-radius: 24px; }
+    .cir { background: var(--taste-lime); border-radius: 50%; }
+    .wk-k { font-size: 12px; font-weight: 700; color: var(--taste-ink-soft); }
+    .cir .wk-k { color: var(--taste-ink); }
+    .wk-v { font-size: 20px; font-weight: 900; letter-spacing: 0.03em; }
+    .opps { list-style: none; padding: 0; margin: 0; }
+    .opps li {
+      display: flex; align-items: center; gap: 14px; padding: 16px 0;
+      border-bottom: 1px solid var(--taste-line); font-size: 18px; font-weight: 700; line-height: 1.5;
+    }
+    .opps li:first-child { border-top: 2px solid var(--taste-ink); }
+    .opps svg { width: 22px; height: 22px; color: var(--taste-accent); flex: none; }
+  </style>
+  <div class="wrap">
+    <blockquote>
+      <p class="q">“真正有生命力的作品，往往诞生于主业之外那一小段自由探索的时间。”</p>
+      <cite>Studio Field Notes · Issue 04</cite>
+    </blockquote>
+    <div class="week">
+      <div class="wk sq"><span class="wk-k">周一至周五</span><span class="wk-v">专注主业</span></div>
+      <div class="wk cir"><span class="wk-k">周六 6 小时</span><span class="wk-v">双人共创</span></div>
+      <div class="wk sq"><span class="wk-k">周日</span><span class="wk-v">充分休息</span></div>
+    </div>
+    <ul class="opps">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg><span>高审美小团队与前沿产品实验室机会</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg><span>每周公开演示与同行实时拆解机制</span></li>
+    </ul>
+  </div>
+</template>
+
+<!-- 10. Motion -->
+<template id="motion" data-name="Motion · spring hover lift, dot bounce and ambient drift" data-w="560" data-h="260">
+  <style>
+    * { box-sizing: border-box; }
+    :host { display: block; position: relative; height: 100%; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .stage { height: 100%; padding: 28px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .drift-group { display: flex; align-items: center; gap: 18px; }
+    .orb { width: 56px; height: 56px; border-radius: 50%; background: var(--taste-accent); transition: transform 1200ms ease-in-out; }
+    .sq { width: 52px; height: 52px; border-radius: 18%; background: var(--taste-lime); transition: transform 1200ms ease-in-out; }
+    .stage.drift .orb { transform: translateY(-10px) rotate(6deg); }
+    .stage.drift .sq { transform: translateY(10px) rotate(-6deg); }
+    .shot {
+      width: 176px; height: 112px; border-radius: 20px; background: #fff; border: 1px solid rgba(10, 10, 10, 0.08);
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 450ms var(--taste-ease);
+    }
+    .shot-bar { height: 10px; border-radius: 99px; background: var(--taste-ink); width: 58%; }
+    .shot-sub { height: 8px; border-radius: 99px; background: #e7e7e2; width: 82%; }
+    .stage.lift .shot { transform: translateY(-6px) rotate(-0.6deg); }
+    .pill {
+      display: inline-flex; align-items: center; gap: 9px; border: 2px solid var(--taste-ink);
+      border-radius: 12px; padding: 10px 16px 10px 12px; font-weight: 700; font-size: 14px; background: rgba(246, 246, 244, 0.8);
+    }
+    .dot {
+      width: 15px; height: 15px; border-radius: 50%; background: var(--taste-lime);
+      box-shadow: inset 0 0 0 2px var(--taste-ink); transition: transform 400ms var(--taste-ease);
+    }
+    .stage.lift .dot { transform: translateY(-4px) scale(1.15); }
+    .pause {
+      position: absolute; right: 16px; bottom: 14px; font: 700 12px var(--taste-sans);
+      background: none; border: 0; color: var(--taste-ink-soft); cursor: pointer; padding: 4px 8px;
+    }
+    .pause:focus-visible { outline: 3px solid var(--taste-accent); outline-offset: 3px; border-radius: 6px; }
+    @media (prefers-reduced-motion: reduce) {
+      .orb, .sq, .shot, .dot { transition: none; transform: none !important; }
+    }
+  </style>
+  <div class="stage">
+    <div class="drift-group" aria-hidden="true"><div class="orb"></div><div class="sq"></div></div>
+    <div class="shot" aria-hidden="true"><div class="shot-bar"></div><div class="shot-sub"></div></div>
+    <div class="pill" aria-hidden="true"><span class="dot"></span>弹跳反馈</div>
+  </div>
+  <button class="pause" type="button">Pause</button>
+</template>
+<script>
+  taste.setup('motion', (root) => {
+    const stage = root.querySelector('.stage');
+    const btn = root.querySelector('.pause');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { btn.hidden = true; return; }
+    let step = 0, paused = false;
+    const tick = () => {
+      if (paused) return;
+      step = (step + 1) % 3;
+      stage.classList.toggle('drift', step === 1);
+      stage.classList.toggle('lift', step === 2);
+    };
+    tick();
+    const id = setInterval(tick, 1400);
+    btn.addEventListener('click', () => { paused = !paused; btn.textContent = paused ? 'Play' : 'Pause'; });
+    return () => clearInterval(id);
+  });
+</script>
+
+<!-- 11. Application: something the source does not have, built only from the values and rules -->
+<template id="application" data-name="Application · weekend workshop RSVP & seat card" data-w="600">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .wrap { padding: 28px; display: grid; gap: 22px; }
+    .head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 16px; border-bottom: 2px solid var(--taste-ink); }
+    h2 { margin: 0; font-size: 24px; font-weight: 900; letter-spacing: 0.05em; }
+    .cnt { font-size: 20px; font-weight: 900; }
+    .tracks { display: flex; flex-wrap: wrap; gap: 10px; }
+    .trk {
+      font: 700 14px/1 var(--taste-sans); padding: 10px 16px; border-radius: 12px; cursor: pointer;
+      border: 2px solid var(--taste-ink); background: #fff; color: var(--taste-ink);
+      transition: background 200ms ease, color 200ms ease, transform 300ms var(--taste-ease);
+    }
+    .trk:hover { transform: translateY(-2px); }
+    .trk[aria-pressed="true"] { background: var(--taste-lime); }
+    .confirm {
+      background: var(--taste-dark); color: var(--taste-ground); border-radius: 28px; padding: 22px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .info { display: flex; flex-direction: column; gap: 6px; }
+    .pill { display: inline-block; align-self: flex-start; background: var(--taste-coral); color: var(--taste-ink); border-radius: 8px; padding: 3px 10px; font-size: 12px; font-weight: 700; }
+    .seat { margin: 0; font-size: 18px; font-weight: 900; letter-spacing: 0.03em; }
+    .meta { margin: 0; font-size: 13px; color: var(--taste-ink-dark-soft); }
+    .go {
+      font: 700 14px/1 var(--taste-sans); background: var(--taste-lime); color: var(--taste-ink);
+      border: 0; border-radius: 12px; padding: 13px 20px; cursor: pointer; white-space: nowrap;
+      transition: background 200ms ease, color 200ms ease;
+    }
+    .go:hover { background: var(--taste-accent); color: var(--taste-ground); }
+    button:focus-visible { outline: 3px solid var(--taste-accent); outline-offset: 4px; border-radius: 8px; }
+    @media (prefers-reduced-motion: reduce) { .trk, .go { transition: none; transform: none; } }
+  </style>
+  <div class="wrap">
+    <div class="head"><h2>开放日席位预约</h2><span class="cnt">08</span></div>
+    <div class="tracks" role="group" aria-label="选择方向">
+      <button class="trk" type="button" aria-pressed="true">产品原型</button>
+      <button class="trk" type="button" aria-pressed="false">视觉动效</button>
+      <button class="trk" type="button" aria-pressed="false">AI 工具链</button>
+    </div>
+    <div class="confirm">
+      <div class="info">
+        <span class="pill">周六 15:00 · 剩余 3 席</span>
+        <p class="seat">产品原型桌 · 线下共创</p>
+        <p class="meta">带一个想做的小项目，现场 6 小时产出可演示版本</p>
+      </div>
+      <button class="go" type="button">锁定席位</button>
+    </div>
+  </div>
+</template>
+<script>
+  taste.setup('application', (root) => {
+    const btns = [...root.querySelectorAll('.trk')];
+    const seat = root.querySelector('.seat');
+    const go = root.querySelector('.go');
+    btns.forEach((b) => b.addEventListener('click', () => {
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      seat.textContent = b.textContent + '桌 · 线下共创';
+      go.textContent = '锁定席位';
+    }));
+    go.addEventListener('click', () => { go.textContent = '已登记 ✓'; });
+  });
+</script>
+</body>
+</html>

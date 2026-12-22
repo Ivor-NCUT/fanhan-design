@@ -4,12 +4,13 @@
 
 仓库地址：[Ivor-NCUT/fanhan-design](https://github.com/Ivor-NCUT/fanhan-design)。本机安装版每次使用前运行 `python3 scripts/sync_from_github.py`，通过 `gh api` 检查并更新到默认分支的最新版本；被替换的本地文件会留在 `.sync-backups/`。Skill 迭代验证后将改动同步回本仓库。
 
-本仓库包含两套具名风格，由根目录 [`SKILL.md`](SKILL.md) 统一路由：
+本仓库包含三套具名风格，由根目录 [`SKILL.md`](SKILL.md) 统一路由：
 
 | 风格 | 用途 | 可编辑示例 |
 | --- | --- | --- |
 | [洛言](styles/洛言/SKILL.md) | 暖白、深绿、书写感标题的 16:9 演示与 400px 长图 | [横屏](styles/洛言/examples/luoyan-landscape.html) · [竖屏](styles/洛言/examples/luoyan-portrait.html) |
 | [泛函个人网站设计](styles/泛函个人网站设计/SKILL.md) | 从网站 HTML/CSS 与动效提炼设计语言的原版 Skill | 原版资料与脚本在该目录完整保留 |
+| [20%俱乐部设计风格](styles/20%25俱乐部设计风格/SKILL.md) | 暖白网格纸底、纯黑超椭圆面板、五色高饱和几何色块与粗黑展示字的编辑型网页视觉 | [品味画布](styles/20%25俱乐部设计风格/taste/index.html) |
 
 洛言公开示例保留 HTML/CSS 布局与组件，人物、产品界面、私聊和二维码使用原创占位素材。阿里妈妈东方大楷字体文件未随仓库分发；使用时请在本机安装获授权的字体版本。
 
