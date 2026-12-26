@@ -4,16 +4,18 @@
 
 仓库地址：[Ivor-NCUT/fanhan-design](https://github.com/Ivor-NCUT/fanhan-design)。本机安装版每次使用前运行 `python3 scripts/sync_from_github.py`，通过 `gh api` 检查并更新到默认分支的最新版本；被替换的本地文件会留在 `.sync-backups/`。Skill 迭代验证后将改动同步回本仓库。
 
-本仓库包含三套具名风格，由根目录 [`SKILL.md`](SKILL.md) 统一路由：
+本仓库包含四套具名风格，由根目录 [`SKILL.md`](SKILL.md) 统一路由：
 
 | 风格 | 用途 | 可编辑示例 |
 | --- | --- | --- |
 | [洛言](styles/洛言/SKILL.md) | 暖白、深绿、书写感标题的 16:9 演示与 400px 长图 | [横屏](styles/洛言/examples/luoyan-landscape.html) · [竖屏](styles/洛言/examples/luoyan-portrait.html) |
 | [泛函个人网站设计](styles/泛函个人网站设计/SKILL.md) | 从网站 HTML/CSS 与动效提炼设计语言的原版 Skill | 原版资料与脚本在该目录完整保留 |
 | [20%俱乐部设计风格](styles/20%25俱乐部设计风格/SKILL.md) | 暖白网格纸底、纯黑超椭圆面板、五色高饱和几何色块与粗黑展示字的编辑型网页视觉 | [品味画布](styles/20%25俱乐部设计风格/taste/index.html) |
-| [playwave 在浪](styles/playwave%E5%9C%A8%E6%B5%AA/SKILL.md) | 尤加利绿 + 冷雾白 + 深林暮色的 16:9 演讲 PPT 风格：绿墙/浅雾/深暮/白底卡片节奏，含 CSS 设计系统与版式片段 | [CSS](styles/playwave%E5%9C%A8%E6%B5%AA/assets/design-system.css) · [版式片段](styles/playwave%E5%9C%A8%E6%B5%AA/assets/layout-snippets.html) |
+| [playwave 在浪](styles/playwave%E5%9C%A8%E6%B5%AA/SKILL.md) | 尤加利绿 + 冷雾白 + 深林暮色的 16:9 演讲 PPT 风格：绿墙/浅雾/深暮/白底卡片节奏，含官方品牌参数、CSS 设计系统与 93 页完整 HTML 模板 | [参数 JSON](styles/playwave%E5%9C%A8%E6%B5%AA/assets/playwave-brand-tokens.json) · [CSS](styles/playwave%E5%9C%A8%E6%B5%AA/assets/design-system.css) · [93 页完整 HTML](assets/html-starters/playwave-ai-guide-deck/) |
 
-**PPT文案模块**：用户没给文案时，按泛函 93 页 PPT 提炼的文案风格来写。见 [`references/ppt-copy/`](references/ppt-copy/README.md)：[特征与句式](references/ppt-copy/features.md) · [93 页全文案例](references/ppt-copy/cases.md)。
+**PPT文案与完整源码**：
+- 逐页文案与排版描述：见根目录 [`PPT文案/`](PPT%E6%96%87%E6%A1%88/README.md)（[93 页逐页文案与排版描述](PPT%E6%96%87%E6%A1%88/%E4%B8%9A%E5%8A%A1%E7%BB%8F%E8%90%A5%E8%80%85%E7%9A%84AI%E5%AE%9E%E6%88%98%E6%8C%87%E5%8D%97-%E9%80%90%E9%A1%B5%E6%96%87%E6%A1%88%E4%B8%8E%E6%8E%92%E7%89%88%E6%8F%8F%E8%BF%B0.md)）及写作规律 [`references/ppt-copy/`](references/ppt-copy/README.md)（[特征与句式](references/ppt-copy/features.md) · [93 页全文案例](references/ppt-copy/cases.md)）。
+- 完整可运行 HTML PPT 源码：见 [`assets/html-starters/playwave-ai-guide-deck/`](assets/html-starters/playwave-ai-guide-deck/README.md)（含 93 页 `index.html` 与 `deck-stage.js` 运行时，可直接复用或按页抽取）。
 
 洛言公开示例保留 HTML/CSS 布局与组件，人物、产品界面、私聊和二维码使用原创占位素材。阿里妈妈东方大楷字体文件未随仓库分发；使用时请在本机安装获授权的字体版本。
 

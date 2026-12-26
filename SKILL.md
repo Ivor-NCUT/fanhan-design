@@ -20,8 +20,8 @@ description: 泛函的跨载体视觉设计 Skill。按任务选择「洛言」�
 - **生活感丰富的长海报参考**：课程、社群和人物 IP 长海报优先查看用户指定的 [体验派 IP 视觉参考](references/experience-long-poster.md)，并打开其中登记的本地原图与分段。学习情绪、字体层级、场景和装饰关系，按新主题重构；它是外部栅格参考，不是可直接复制的自有模板。
 
 - **20%俱乐部设计风格**：品牌宣言页、社群招募长页、活动站点需要暖白网格纸底、纯黑超椭圆面板、五色高饱和几何玩具与 `Chivo 900` 粗黑展示字时，先读取 [`styles/20%俱乐部设计风格/SKILL.md`](styles/20%25俱乐部设计风格/SKILL.md) 与品味画布 [`styles/20%俱乐部设计风格/taste/index.html`](styles/20%25俱乐部设计风格/taste/index.html)（含 `:root` 变量、规则头与 11 组真实代码组件）。
-- **playwave 在浪（PPT / 社区分享 / 在浪物料）**：尤加利绿 + 冷雾白 + 深林暮色、长虹玻璃与水波质感，绿墙/浅雾/深暮/白底卡片的明暗节奏；泛函 93 页《业务经营者的 AI 实战指南》就是这套风格的终稿。读取 [`styles/playwave在浪/SKILL.md`](styles/playwave%E5%9C%A8%E6%B5%AA/SKILL.md)，其中含官方品牌指南摘要、PPT 排版规则、可复用 CSS 与版式代码。
-- **PPT文案（模块）**：用户让你做 PPT 但**没有指定文案**时，按泛函的文案风格自己写：先读 [`references/ppt-copy/README.md`](references/ppt-copy/README.md)，再读 `features.md`（特征与句式）和 `cases.md`（93 页全文案例）。用户给了定稿文案则原样排版，不调用本模块。
+- **playwave 在浪（PPT / 社区分享 / 在浪物料）**：尤加利绿 + 冷雾白 + 深林暮色、长虹玻璃与水波质感，绿墙/浅雾/深暮/白底卡片的明暗节奏；泛函 93 页《业务经营者的 AI 实战指南》就是这套风格的终稿。读取 [`styles/playwave在浪/SKILL.md`](styles/playwave%E5%9C%A8%E6%B5%AA/SKILL.md)（含官方品牌指南摘要、结构化参数 JSON、官网 CSS Token 与 PPT 排版规则），完整 93 页可运行 HTML 源码在 [`assets/html-starters/playwave-ai-guide-deck/`](assets/html-starters/playwave-ai-guide-deck/)。
+- **PPT文案（模块）**：用户让你做 PPT 但**没有指定文案**或需要对照单页文案与排版结构时，先读 [`PPT文案/README.md`](PPT%E6%96%87%E6%A1%88/README.md)（含 93 页逐页文案与排版描述）和 [`references/ppt-copy/README.md`](references/ppt-copy/README.md)（`features.md` 特征与句式、`cases.md` 93 页全文案例）。用户给了定稿文案则原样排版，不改字。
 - **洛言**：职业服务、演示和长图需要暖白、深绿、阿里妈妈东方大楷、真实证据与黑绿价格场时，读取 [`styles/洛言/SKILL.md`](styles/洛言/SKILL.md)。横屏和竖屏分别重排；公开示例的私密图片已换成占位素材。
 - **泛函个人网站设计**：用户提到个人网站视觉、网页源码分析或原版 `fanhan-design-style` 时，读取 [`styles/泛函个人网站设计/SKILL.md`](styles/泛函个人网站设计/SKILL.md)。该目录完整保留旧 Skill 的参考资料和文案检查脚本。
 - 其他泛函视觉任务先读 `references/fanhan-brand-system.md`，再按下方执行框架选择对应载体。不得把任一具名风格当成所有任务的默认皮肤。

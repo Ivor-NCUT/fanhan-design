@@ -1,0 +1,155 @@
+{
+  "brand": {
+    "nameZh": "在浪",
+    "nameEn": "playwave",
+    "nameCombined": "playwave 在浪",
+    "slogan": "Connect minds. Empower one another.",
+    "guideVersion": "2026 / V1.0",
+    "scope": ["数字界面", "社群内容", "线下沙龙"],
+    "visualPrinciple": "邀请函用绿底和窗影，长文用白底和细线，闭门议题转入深林绿。"
+  },
+  "wordmark": {
+    "composition": "英文主标 playwave 全小写 + 右上角中文「在浪」，同一文件按原比例整体缩放",
+    "aspectRatio": 4.9,
+    "clearspaceUnit": "1X（X = 「在浪」中文字形高度），四边至少留 1X",
+    "recommendedWidths": {
+      "desktopNavPx": 188,
+      "mobileNavPx": 160,
+      "printMinMm": 35,
+      "pptLightSlidePx": "132-140",
+      "pptDarkSlidePx": 148,
+      "pptCoverPx": 188
+    },
+    "colorRules": {
+      "onLight": "暮色深林 (#101916) 或 建筑尤加利 (#546F64)",
+      "onEucalyptus": "反白 (#FFFFFF)",
+      "onDeepForest": "反白 (#FFFFFF)"
+    },
+    "prohibitions": ["描边", "发光", "渐变填充", "投影", "拆出字母 p 作为图标", "拆分中英文间距"]
+  },
+  "colors": {
+    "core": {
+      "eucalyptus": { "nameZh": "建筑尤加利", "hex": "#546F64", "rgb": [84, 111, 100], "role": "品牌主色：标志、标题与平涂底色" },
+      "daylight": { "nameZh": "日光纯白", "hex": "#FFFFFF", "rgb": [255, 255, 255], "role": "阅读底色：正文背景与反白字标" },
+      "coolMist": { "nameZh": "建筑冷雾", "hex": "#F4F7F6", "rgb": [244, 247, 246], "role": "过渡底色：成员介绍与报名区域" },
+      "deepForest": { "nameZh": "暮色深林", "hex": "#101916", "rgb": [16, 25, 22], "role": "深色主调：档案背景与浅底主字" },
+      "darkMoss": { "nameZh": "苔藓暗绿", "hex": "#1D2E27", "rgb": [29, 46, 39], "role": "暗部层次：深色背景中的局部柔光" }
+    },
+    "secondary": {
+      "inkSecondaryLight": { "hex": "#54635D", "role": "浅底次级文字" },
+      "inkSecondaryDark": { "hex": "#D3E0DA", "role": "深底次级文字" },
+      "buttonHover": { "hex": "#EAF0EE", "role": "按钮悬停底色" },
+      "hairlineLight": { "hex": "#DFE7E4", "role": "浅底分割线" },
+      "cardBorderLight": { "hex": "#E2E9E6", "role": "浅色卡片边线" },
+      "dossierMid": { "hex": "#16231F", "role": "档案区中间色" },
+      "eucalyptusLit": { "hex": "#5C776B", "role": "日光绿墙高光端" },
+      "eucalyptusDeep": { "hex": "#3F574D", "role": "日光绿墙暗端" }
+    },
+    "contrastRatios": {
+      "deepForestOnWhite": "17.91:1",
+      "inkSecondaryOnCoolMist": "5.87:1",
+      "whiteOnEucalyptus": "5.48:1",
+      "darkSecondaryOnDeepForest": "13.17:1",
+      "minimumBodyContrast": "4.5:1",
+      "glassWarning": "主绿上覆 11% 白色后，白字对比度约 4.3:1，说明文字宜移至更深底色"
+    }
+  },
+  "typography": {
+    "latin": "Plus Jakarta Sans",
+    "chinesePrimary": "PingFang SC (苹方简体)",
+    "chineseFallback": "Noto Sans SC",
+    "monoForPpt": "JetBrains Mono",
+    "webScale": [
+      { "level": "英文主标题", "sizePx": "54.4-108.8", "weight": 600, "lineHeight": 0.98, "letterSpacing": "-0.035em" },
+      { "level": "英文副标题", "sizePx": "24-40", "weight": 300, "lineHeight": 1.15, "letterSpacing": "-0.01em" },
+      { "level": "中文章节标题", "sizePx": "30.4-48", "weight": 300, "lineHeight": 1.20, "letterSpacing": "-0.015em" },
+      { "level": "内容正文", "sizePx": "14", "weight": 300, "lineHeight": 1.85, "letterSpacing": "0" },
+      { "level": "栏目标签", "sizePx": "11", "weight": 600, "lineHeight": 1.50, "letterSpacing": "0.20em" }
+    ],
+    "pptScale1920x1080": {
+      "coverTitlePx": 122,
+      "coverSubtitlePx": 68,
+      "closingTitlePx": 124,
+      "statementPx": "82-112",
+      "chapterTitlePx": "92-104",
+      "contentTitlePx": "62-74",
+      "cardHeadlinePx": "40-50",
+      "subtitlePx": 38,
+      "bodyPx": 32,
+      "smallPx": 26,
+      "monoKickerPx": "20-25"
+    }
+  },
+  "layoutGrid": {
+    "webDesktop": {
+      "canvasWidthPx": 1440,
+      "maxContentWidthPx": 1152,
+      "sideMarginPx": 144,
+      "columns": 12,
+      "guttersPx": { "heroAndDossier": 40, "origin": 48 },
+      "sectionVerticalPaddingPx": "112-144",
+      "heroTitleToGlassGapPx": "64-96"
+    },
+    "webMobile": {
+      "columns": 1,
+      "sidePaddingPx": 16
+    },
+    "ppt": {
+      "widthPx": 1920,
+      "heightPx": 1080,
+      "innerPaddingPx": "42 48 42",
+      "wallShellRadiusPx": 28,
+      "wallShellPaddingPx": "72 96",
+      "cardRadiusPx": 24,
+      "cardGapPx": 24
+    }
+  },
+  "opticalModes": {
+    "daylight": {
+      "nameZh": "日光窗影",
+      "gradient": "linear-gradient(135deg, #5C776B 0%, #4D685D 50%, #3F574D 100%)",
+      "windowBeam": { "skewXDeg": -24, "rotateDeg": -14, "driftCycleSec": [16, 20] },
+      "filmGrainOpacity": 0.025
+    },
+    "fluted": {
+      "nameZh": "长虹折射",
+      "stripePeriodPx": 22,
+      "backdropBlurPx": 5,
+      "layerRule": "叠于日光底之上、字标之下，用于邀请函或章节扉页"
+    },
+    "dusk": {
+      "nameZh": "暮色深林",
+      "gradient": "linear-gradient(135deg, #1A2B25 0%, #16231F 48%, #101916 100%)",
+      "accentGlow": "#1D2E27",
+      "usage": "夜间模式、闭门议题、情绪翻转、金句停顿"
+    }
+  },
+  "glassAndRipples": {
+    "heroGlass": {
+      "radiusPx": 28,
+      "fill": "rgba(255, 255, 255, 0.11)",
+      "border": "1px solid rgba(255, 255, 255, 0.30)",
+      "backdropBlurPx": 40,
+      "innerHighlight": "inset 0 1px 0 rgba(255, 255, 255, 0.45)"
+    },
+    "dossierGlass": {
+      "radiusPx": 24,
+      "fill": "rgba(255, 255, 255, 0.05)",
+      "border": "1px solid rgba(255, 255, 255, 0.15)",
+      "backdropBlurPx": 40
+    },
+    "concentricRipples": {
+      "originPercent": { "left": 26, "top": 36 },
+      "ringCount": 3,
+      "strokeWidthPx": 1.05,
+      "maxOpacity": 0.15
+    },
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+  },
+  "applications": {
+    "invitation": { "ratio": "3:4", "base": "Daylight + Fluted", "logoPosition": "top-left" },
+    "notesCover": { "ratio": "1:1", "base": "Dusk", "logoPosition": "top-left" },
+    "placecard": { "sizeMm": "180x80", "base": "Daylight White + Deep Forest ink", "bleedMm": 3 },
+    "questionCard": { "sizeMm": "150x100", "base": "Eucalyptus full bleed + White ink", "bleedMm": 3 }
+  }
+}

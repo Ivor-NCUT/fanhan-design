@@ -1,0 +1,91 @@
+:root {
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --playwave-eucalyptus: #546F64;
+  --playwave-eucalyptus-lit: #5C776B;
+  --playwave-eucalyptus-deep: #3F574D;
+  --playwave-pure-white: #FFFFFF;
+  --playwave-cool-mist: #F4F7F6;
+  --playwave-cool-mist-deep: #EAF0EE;
+  --playwave-hairline-light: #DFE7E4;
+  --playwave-card-border: #E2E9E6;
+  --playwave-deep-forest: #101916;
+  --playwave-deep-forest-mid: #16231F;
+  --playwave-moss-dark: #1D2E27;
+  --playwave-ink-primary: #101916;
+  --playwave-ink-secondary: #54635D;
+  --playwave-dark-primary: #FFFFFF;
+  --playwave-dark-secondary: #D3E0DA;
+}
+
+.hero-wall-daylight {
+      background-color: #4D685D;
+      background-image:
+        radial-gradient(ellipse 75% 65% at 15% 12%, rgba(114, 146, 133, 0.55) 0%, rgba(92, 119, 107, 0.2) 52%, rgba(63, 87, 77, 0) 82%),
+        radial-gradient(ellipse 70% 60% at 88% 88%, rgba(234, 240, 238, 0.14) 0%, rgba(63, 87, 77, 0.65) 60%, #3F574D 100%),
+        linear-gradient(135deg, #5C776B 0%, #4D685D 50%, #3F574D 100%);
+      transition: background 0.85s var(--ease-editorial);
+    }
+.hero-wall-dusk {
+      background-color: #101916;
+      background-image:
+        radial-gradient(ellipse 72% 64% at 18% 16%, rgba(29, 46, 39, 0.78) 0%, rgba(22, 35, 31, 0.35) 55%, rgba(16, 25, 22, 0) 85%),
+        radial-gradient(ellipse 64% 58% at 86% 86%, rgba(84, 111, 100, 0.18) 0%, rgba(16, 25, 22, 0.85) 62%, #0C1310 100%),
+        linear-gradient(135deg, #1A2B25 0%, #16231F 48%, #101916 100%);
+      transition: background 0.85s var(--ease-editorial);
+    }
+.section-deep-forest {
+      background-color: #101916;
+      background-image:
+        radial-gradient(ellipse 68% 54% at 16% 12%, rgba(29, 46, 39, 0.60) 0%, rgba(22, 35, 31, 0.22) 52%, rgba(16, 25, 22, 0) 82%),
+        radial-gradient(ellipse 60% 50% at 86% 88%, rgba(29, 46, 39, 0.45) 0%, rgba(16, 25, 22, 0) 76%),
+        linear-gradient(180deg, #101916 0%, #16231F 52%, #101916 100%);
+    }
+.fluted-wall-overlay {
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.22) 0px,
+        rgba(255, 255, 255, 0.03) 6px,
+        rgba(16, 25, 22, 0.09) 12px,
+        rgba(234, 240, 238, 0.12) 17px,
+        rgba(255, 255, 255, 0.22) 22px
+      );
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      transition: opacity 0.65s var(--ease-editorial);
+    }
+.window-beam {
+      position: absolute;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(234, 240, 238, 0.08) 100%);
+      transform: skewX(-24deg) rotate(-14deg);
+      border-radius: 6px;
+      pointer-events: none;
+      will-change: transform, opacity;
+      transition: background 0.8s var(--ease-editorial), opacity 0.8s var(--ease-editorial);
+    }
+.film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    }
+.hero-wall-dusk .window-beam {
+      background: linear-gradient(180deg, rgba(211, 224, 218, 0.11) 0%, rgba(211, 224, 218, 0.02) 100%);
+    }
+
+.wave-panel {
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 28px;
+  background: rgb(255 255 255 / 11%);
+  -webkit-backdrop-filter: blur(40px);
+  backdrop-filter: blur(40px);
+  box-shadow: 0 24px 60px -15px rgba(10,24,18,.28), inset 0 1px 0 rgba(255,255,255,.45);
+}
+.wave-dossier {
+  border: 1px solid rgb(255 255 255 / 15%);
+  border-radius: 24px;
+  background: rgb(255 255 255 / 5%);
+  -webkit-backdrop-filter: blur(40px);
+  backdrop-filter: blur(40px);
+}
