@@ -1,0 +1,456 @@
+/* Playwave 在浪 · PPT 设计系统 CSS（取自 93 页《业务经营者的 AI 实战指南》线上稿，2026-12）
+ * 画布 1920×1080，<deck-stage width="1920" height="1080"> 里每页一个 <section class="ak-slide">。
+ * --tex-day / --tex-fluted / --tex-dusk 是 2880×1800 背景纹理图，原稿托管在妙搭私有存储，换项目时需用品牌包 textures 里的同名图替换。
+ */
+
+    deck-stage:not(:defined) { visibility: hidden; }
+:root {
+    /* playwave 在浪 Visual Identity System */
+    --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+    --pw-eucalyptus: #546F64;
+    --pw-eucalyptus-lit: #5C776B;
+    --pw-eucalyptus-deep: #3F574D;
+    --pw-white: #FFFFFF;
+    --pw-mist: #F4F7F6;
+    --pw-mist-deep: #EAF0EE;
+    --pw-hairline: #DFE7E4;
+    --pw-card-border: #E2E9E6;
+    --pw-forest: #101916;
+    --pw-forest-mid: #16231F;
+    --pw-moss: #1D2E27;
+    --pw-ink: #101916;
+    --pw-ink-secondary: #54635D;
+    --pw-ink-tertiary: #6C7C75;
+    --pw-dark-primary: #FFFFFF;
+    --pw-dark-secondary: #D3E0DA;
+    --pw-dark-accent: #A5C4B6;
+    --pw-warn-terracotta: #9E473D;
+    --pw-warn-amber: #C97D55;
+
+    /* Texture URLs hosted in Miaoda app storage */
+    --tex-day: url("{{TEXTURE_URL}}");
+    --tex-fluted: url("{{TEXTURE_URL}}");
+    --tex-dusk: url("{{TEXTURE_URL}}");
+
+    /* Mapped design tokens */
+    --apple-white: var(--pw-white);
+    --apple-gray: var(--pw-mist);
+    --apple-gray-2: var(--pw-mist-deep);
+    --apple-ink: var(--pw-ink);
+    --apple-ink-secondary: var(--pw-ink-secondary);
+    --apple-ink-tertiary: var(--pw-ink-tertiary);
+    --apple-blue: var(--pw-eucalyptus);
+    --apple-blue-dark: var(--pw-eucalyptus-deep);
+    --apple-green: #2B6148;
+    --apple-green-tint: rgba(84, 111, 100, 0.16);
+    --apple-border: var(--pw-card-border);
+    --apple-border-strong: var(--pw-hairline);
+    --shadow-tile: 0 8px 26px rgba(16, 25, 22, 0.045);
+    --shadow-elevated: 0 20px 48px rgba(16, 25, 22, 0.10), 0 2px 10px rgba(16, 25, 22, 0.04);
+    --shadow-device: 0 24px 56px rgba(16, 25, 22, 0.14), 0 4px 16px rgba(16, 25, 22, 0.06);
+    --radius-xl: 28px;
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --pad-top: 42px;
+    --pad-bottom: 42px;
+    --pad-x: 48px;
+    --type-title: 66px;
+    --type-subtitle: 38px;
+    --type-body: 32px;
+    --type-small: 26px;
+    --fluted-opacity: 0.56;
+    --font-display: "Plus Jakarta Sans", "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .ak-slide {
+    background: var(--pw-white);
+    color: var(--pw-ink);
+    font-family: var(--font-display);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .ak-inner {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--pw-white);
+  }
+
+  /* Playwave Cool Mist #F4F7F6 card with #DFE7E4 architectural hairline */
+  .apple-tile {
+    background: var(--pw-mist);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--pw-hairline);
+    box-sizing: border-box;
+  }
+
+  /* Elevated Daylight #FFFFFF card with #E2E9E6 border */
+  .apple-card-white {
+    background: var(--pw-white);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--pw-card-border);
+    box-shadow: var(--shadow-tile);
+    box-sizing: border-box;
+  }
+
+  /* Deep Forest #101916 architectural dark card with Dark Moss #1D2E27 soft light */
+  .apple-card-dark {
+    background-color: var(--pw-forest);
+    background-image:
+      radial-gradient(ellipse 68% 58% at 16% 12%, rgba(29, 46, 39, 0.68) 0%, rgba(22, 35, 31, 0.24) 55%, rgba(16, 25, 22, 0) 84%),
+      radial-gradient(ellipse 60% 50% at 88% 88%, rgba(84, 111, 100, 0.16) 0%, rgba(16, 25, 22, 0) 76%),
+      linear-gradient(155deg, #16231F 0%, #101916 58%, #0E1613 100%);
+    color: var(--pw-dark-primary);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(211, 224, 218, 0.12);
+    box-shadow: var(--shadow-elevated);
+    box-sizing: border-box;
+  }
+
+  /* Highlighted card with architectural Eucalyptus border & mist sheen */
+  .apple-tile-highlight {
+    background: linear-gradient(145deg, #FFFFFF 0%, #F4F7F6 100%);
+    border-radius: var(--radius-lg);
+    border: 1.5px solid rgba(84, 111, 100, 0.45);
+    box-shadow: 0 14px 36px rgba(16, 25, 22, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    box-sizing: border-box;
+  }
+
+  /* Playwave Optical Hero Wall (Cover & Closing, switchable via Tweaks) */
+  .pw-hero-wall {
+    position: relative;
+    overflow: hidden;
+    background-color: #4D685D;
+    background-image:
+      radial-gradient(ellipse 75% 65% at 15% 12%, rgba(114, 146, 133, 0.55) 0%, rgba(92, 119, 107, 0.2) 52%, rgba(63, 87, 77, 0) 82%),
+      radial-gradient(ellipse 70% 60% at 88% 88%, rgba(234, 240, 238, 0.14) 0%, rgba(63, 87, 77, 0.65) 60%, #3F574D 100%),
+      linear-gradient(135deg, #5C776B 0%, #4D685D 50%, #3F574D 100%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 24px 60px -15px rgba(16, 25, 22, 0.24);
+  }
+
+  .pw-hero-wall > *:not(.pw-tex-layer):not(.pw-fluted-strip):not(.pw-ripples):not(.pw-grain):not(.pw-mark) {
+    position: relative;
+    z-index: 2;
+  }
+
+  .pw-dusk-wall {
+    position: relative;
+    overflow: hidden;
+    background-color: #101916;
+    background-image:
+      radial-gradient(ellipse 72% 64% at 18% 16%, rgba(29, 46, 39, 0.78) 0%, rgba(22, 35, 31, 0.35) 55%, rgba(16, 25, 22, 0) 85%),
+      radial-gradient(ellipse 64% 58% at 86% 86%, rgba(84, 111, 100, 0.20) 0%, rgba(16, 25, 22, 0.85) 62%, #0C1310 100%),
+      linear-gradient(135deg, #1A2B25 0%, #16231F 48%, #101916 100%);
+    border: 1px solid rgba(211, 224, 218, 0.14);
+    box-shadow: 0 24px 60px -15px rgba(10, 18, 15, 0.36);
+  }
+
+  .pw-dusk-wall > *:not(.pw-tex-layer):not(.pw-fluted-strip):not(.pw-ripples):not(.pw-grain):not(.pw-mark) {
+    position: relative;
+    z-index: 2;
+  }
+
+  .pw-mist-wall {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--pw-mist);
+    background-image:
+      radial-gradient(900px 440px at 18% 8%, rgba(84, 111, 100, 0.08), transparent 72%),
+      radial-gradient(760px 380px at 86% 94%, rgba(63, 87, 77, 0.06), transparent 72%);
+    border: 1px solid var(--pw-hairline);
+  }
+
+  .pw-mist-wall > *:not(.pw-ripples):not(.pw-mark) {
+    position: relative;
+    z-index: 2;
+  }
+
+  .pw-tex-layer {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    pointer-events: none;
+    z-index: 0;
+    transition: opacity 0.65s var(--ease-editorial);
+  }
+
+  .pw-tex-day {
+    background-image: var(--tex-day);
+    opacity: 0.72;
+  }
+
+  .pw-tex-dusk {
+    background-image: var(--tex-dusk);
+    opacity: 0.82;
+  }
+
+  /* Right-edge Fluted Glass refraction strip (brand guide p.01, p.09, p.14) */
+  .pw-fluted-strip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 24%;
+    pointer-events: none;
+    z-index: 1;
+    opacity: var(--fluted-opacity);
+    border-left: 1px solid rgba(255, 255, 255, 0.16);
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.22) 0px,
+      rgba(255, 255, 255, 0.03) 6px,
+      rgba(16, 25, 22, 0.10) 12px,
+      rgba(234, 240, 238, 0.12) 17px,
+      rgba(255, 255, 255, 0.22) 22px
+    );
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    transition: width 0.65s var(--ease-editorial), opacity 0.65s var(--ease-editorial);
+  }
+
+  .pw-fluted-dark {
+    width: 20%;
+    opacity: 0.36;
+    border-left: 1px solid rgba(211, 224, 218, 0.10);
+  }
+
+  /* Tweaks Optical Mode switches for Hero Wall slides (Cover & Closing) */
+  html[data-pw-mode="fluted"] .pw-hero-wall .pw-tex-day {
+    background-image: var(--tex-fluted);
+    opacity: 0.78;
+  }
+  html[data-pw-mode="fluted"] .pw-hero-wall .pw-fluted-strip {
+    width: 100%;
+    border-left: none;
+    opacity: 0.42;
+  }
+  html[data-pw-mode="dusk"] .pw-hero-wall {
+    background-color: #101916;
+    background-image:
+      radial-gradient(ellipse 72% 64% at 18% 16%, rgba(29, 46, 39, 0.78) 0%, rgba(22, 35, 31, 0.35) 55%, rgba(16, 25, 22, 0) 85%),
+      linear-gradient(135deg, #1A2B25 0%, #16231F 48%, #101916 100%);
+  }
+  html[data-pw-mode="dusk"] .pw-hero-wall .pw-tex-day {
+    background-image: var(--tex-dusk);
+    opacity: 0.85;
+  }
+  html[data-pw-mode="dusk"] .pw-hero-wall .pw-fluted-strip {
+    opacity: 0.34;
+  }
+
+  /* 2.5% subtle film grain from playwave.css */
+  .pw-grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.028;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  }
+
+  /* Playwave Eucalyptus Accent Typography */
+  .apple-rainbow {
+    background: linear-gradient(96deg, var(--apple-blue-dark) 0%, var(--apple-blue) 58%, #2E4B40 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .apple-ribbon {
+    color: var(--apple-blue);
+  }
+
+  /* Dark-surface high-contrast luminous mist accent */
+  .apple-rainbow-dark {
+    background: linear-gradient(94deg, #FFFFFF 0%, #D3E0DA 55%, #9FC0B2 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Hero Eucalyptus-wall high-contrast white accent */
+  .pw-hero-accent {
+    color: #FFFFFF;
+    text-shadow: 0 2px 24px rgba(16, 25, 22, 0.16);
+  }
+
+  /* Dark-surface refined architectural warning gradient */
+  .apple-warn-dark {
+    background: linear-gradient(94deg, #F0C4A4 0%, #DF8B67 55%, #EBB292 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Solid Eucalyptus Pill */
+  .pill-solid-blue {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 34px;
+    border-radius: 999px;
+    background: var(--apple-blue);
+    color: #FFFFFF;
+    font-weight: 600;
+  }
+
+  /* Daylight White CTA Pill on Eucalyptus/Forest backgrounds */
+  .pw-pill-daylight {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 54px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: var(--pw-forest);
+    font-weight: 600;
+    box-shadow: 0 18px 42px rgba(10, 24, 18, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  /* Outlined Eucalyptus Pill */
+  .pill-outline-blue {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(84, 111, 100, 0.44);
+    color: var(--apple-blue-dark);
+    font-family: var(--font-mono);
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    background: var(--pw-mist-deep);
+  }
+
+  .code-pill-light {
+    display: inline-block;
+    padding: 2px 20px 5px;
+    margin: 0 6px;
+    border-radius: 14px;
+    background: #FFFFFF;
+    border: 1px solid var(--pw-card-border);
+    font-family: var(--font-mono);
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(16, 25, 22, 0.04);
+  }
+
+  .icon-badge-light {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFFFFF;
+    border: 1px solid var(--pw-card-border);
+    box-shadow: 0 4px 12px rgba(16, 25, 22, 0.04);
+    color: var(--apple-blue);
+    flex-shrink: 0;
+  }
+
+  .step-badge-blue {
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, var(--pw-eucalyptus-lit), var(--pw-eucalyptus-deep));
+    color: #FFFFFF;
+    font-family: var(--font-mono);
+    font-size: 42px;
+    font-weight: 600;
+    box-shadow: 0 10px 24px rgba(16, 25, 22, 0.16);
+    flex-shrink: 0;
+  }
+
+  .slide-title-light {
+    margin: 0;
+    font-size: var(--type-title);
+    font-weight: 600;
+    line-height: 1.16;
+    letter-spacing: -0.02em;
+    color: var(--pw-ink);
+  }
+
+  .slide-sub-light {
+    margin: 10px 0 0;
+    font-size: var(--type-subtitle);
+    font-weight: 400;
+    line-height: 1.32;
+    color: var(--pw-ink-secondary);
+  }
+
+  .hl-mint {
+    background: linear-gradient(180deg, transparent 58%, rgba(84, 111, 100, 0.20) 58%, rgba(84, 111, 100, 0.20) 94%, transparent 94%);
+    padding: 0 5px;
+    border-radius: 4px;
+    color: var(--pw-ink);
+  }
+
+  .hl-blue {
+    background: linear-gradient(180deg, transparent 58%, rgba(84, 111, 100, 0.16) 58%, rgba(84, 111, 100, 0.16) 94%, transparent 94%);
+    padding: 0 6px;
+    border-radius: 4px;
+  }
+
+  /* Playwave Architectural Frosted Glass Overlay */
+  .liquid-glass-card {
+    background: rgba(244, 247, 246, 0.92);
+    -webkit-backdrop-filter: blur(40px) saturate(1.15);
+    backdrop-filter: blur(40px) saturate(1.15);
+    border: 1.5px solid rgba(84, 111, 100, 0.34);
+    box-shadow: 0 28px 64px rgba(16, 25, 22, 0.22), 0 2px 10px rgba(16, 25, 22, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    border-radius: 28px;
+  }
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .liquid-glass-card {
+      background: #FFFFFF;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      border: 2px solid #101916;
+    }
+  }
+
+  /* Architectural hairline divider */
+  .pw-hairline-bar {
+    width: 88px;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(84, 111, 100, 0.3), var(--apple-blue), rgba(84, 111, 100, 0.3));
+  }
+
+  .pw-hairline-bar-dark {
+    width: 88px;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(211, 224, 218, 0.2), rgba(255, 255, 255, 0.82), rgba(211, 224, 218, 0.2));
+  }
+
+  /* Entrance animations: visible final state in base CSS; keyframes from hidden */
+  .ak-rise { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-deck-active] .ak-rise {
+      animation: akRise 0.5s var(--ease-editorial) both;
+      animation-delay: var(--d, 0s);
+    }
+  }
+  @keyframes akRise {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+
+    deck-stage .ak-inner { width: 100%; height: 100%; }
